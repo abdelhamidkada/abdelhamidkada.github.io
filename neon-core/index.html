@@ -3,568 +3,311 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0D1117" />
+    <meta name="theme-color" content="#090B0E" />
     <meta
       name="description"
-      content="NEON CORE: Idle Tower Defense by Kada Studios. Precision Tactile Vector tower defense — 100% offline-first gameplay, tactical waves, permanent Workshop upgrades, and 4 languages."
+      content="NEON CORE: Idle Tower Defense by Kada Studios. Precision arcade & idle tower defense playable 100% offline on Android and Web."
     />
     <link rel="icon" type="image/png" href="./icon-512.png" />
     <link rel="apple-touch-icon" href="./icon-512.png" />
     <title>NEON CORE: Idle Tower Defense — Kada Studios</title>
     <style>
-      :root {
-        --bg-outer: #090d13;
-        --bg-arena: #0d1117;
-        --surface-card: #151b26;
-        --surface-elevated: #1b2332;
-        --surface-bevel: #0a0e14;
-        --border-highlight: rgba(255, 255, 255, 0.08);
-        --border-subtle: rgba(255, 255, 255, 0.1);
-        --core-ivory: #f8fafc;
-        --core-teal: #2dd4bf;
-        --core-teal-dark: #0f2928;
-        --core-teal-bevel: #0f766e;
-        --amber: #f59e0b;
-        --amber-bevel: #b45309;
-        --amber-text: #1a1102;
-        --cash: #34d399;
-        --boss: #e879f9;
-        --text-main: #f8fafc;
-        --text-muted: #94a3b8;
-        --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        color-scheme: dark;
-        scroll-behavior: smooth;
-      }
-
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { color-scheme: dark; }
       body {
-        min-height: 100vh;
-        background-color: var(--bg-arena);
-        background-image:
-          radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.09) 0%, transparent 48%),
-          radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-        background-size: 100% 100%, 24px 24px;
-        color: var(--text-main);
-        font-family: var(--font-sans);
-        line-height: 1.6;
+        background: #090b0e;
+        color: #f1f5f9;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
         -webkit-font-smoothing: antialiased;
       }
+      a { color: inherit; text-decoration: none; }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
 
-      a {
-        color: var(--core-teal);
-        text-decoration: none;
+      header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
-
-      a:hover {
-        text-decoration: underline;
-      }
-
-      .page-shell {
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 24px 18px 56px;
-      }
-
-      .topbar {
+      .nav-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        padding: 12px 16px;
-        margin-bottom: 32px;
-        background: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: 12px;
-        box-shadow:
-          0 3px 0 var(--surface-bevel),
-          inset 0 1px 0 var(--border-highlight);
+        height: 64px;
       }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        color: var(--core-ivory);
+      .wordmark {
+        font-size: 13px;
         font-weight: 700;
-        letter-spacing: 0.02em;
-      }
-
-      .brand:hover {
-        text-decoration: none;
-      }
-
-      .brand img {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        border: 1px solid var(--border-subtle);
-      }
-
-      .brand-sub {
-        display: block;
-        font-size: 0.74rem;
-        font-weight: 500;
-        color: var(--text-muted);
-        letter-spacing: 0.06em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
+        color: #f8fafc;
       }
-
       .nav-links {
         display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
-        font-size: 0.9rem;
-        font-weight: 600;
+        gap: 24px;
+        font-size: 14px;
+        color: #94a3b8;
       }
-
-      .nav-links a {
-        color: var(--text-muted);
-        padding: 6px 10px;
-        border-radius: 8px;
-        transition: color 0.15s ease, background-color 0.15s ease;
-      }
-
-      .nav-links a:hover,
-      .nav-links a.active {
-        color: var(--core-ivory);
-        background: var(--surface-elevated);
-        text-decoration: none;
-      }
+      .nav-links a:hover { color: #f8fafc; }
 
       .hero {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 28px;
-        align-items: center;
-        padding: 28px;
-        margin-bottom: 24px;
-        background: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: 16px;
-        box-shadow:
-          0 3px 0 var(--surface-bevel),
-          inset 0 1px 0 var(--border-highlight);
+        padding: 36px 0 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
-
-      .hero-icon-wrap {
-        width: 128px;
-        height: 128px;
-        border-radius: 24px;
-        padding: 4px;
-        background: linear-gradient(145deg, rgba(45, 212, 191, 0.35), rgba(245, 158, 11, 0.25));
-        box-shadow:
-          0 3px 0 var(--surface-bevel),
-          0 16px 36px rgba(0, 0, 0, 0.45);
+      .banner {
+        width: 100%;
+        aspect-ratio: 1024 / 500;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0d1117;
+        margin-bottom: 28px;
       }
-
-      .hero-icon-wrap img {
+      .banner img {
         display: block;
         width: 100%;
         height: 100%;
-        border-radius: 20px;
+        object-fit: cover;
       }
 
-      .badge-row {
+      .title-lockup {
         display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 12px;
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        background: var(--surface-elevated);
-        border: 1px solid var(--border-subtle);
-        color: var(--core-ivory);
-      }
-
-      .badge-teal {
-        background: var(--core-teal-dark);
-        border-color: rgba(45, 212, 191, 0.35);
-        color: var(--core-teal);
-      }
-
-      .badge-emerald {
-        background: rgba(52, 211, 153, 0.12);
-        border-color: rgba(52, 211, 153, 0.35);
-        color: var(--cash);
-      }
-
-      .badge-amber {
-        background: rgba(245, 158, 11, 0.12);
-        border-color: rgba(245, 158, 11, 0.35);
-        color: var(--amber);
-      }
-
-      h1 {
-        font-size: clamp(1.7rem, 3.8vw, 2.45rem);
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        color: var(--core-ivory);
-        margin-bottom: 10px;
-      }
-
-      .hero-lead {
-        color: var(--text-muted);
-        font-size: 1.02rem;
-        margin-bottom: 18px;
-        max-width: 60ch;
-      }
-
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 10px 16px;
-        border-radius: 10px;
-        font-size: 0.92rem;
-        font-weight: 700;
-        border: 1px solid var(--border-subtle);
-        transition: transform 0.1s ease, box-shadow 0.1s ease;
-        cursor: pointer;
-      }
-
-      .btn:hover {
-        text-decoration: none;
-      }
-
-      .btn:active {
-        transform: translateY(2px);
-      }
-
-      .btn-primary {
-        background: var(--core-teal);
-        color: #06211e;
-        border-color: rgba(255, 255, 255, 0.25);
-        box-shadow:
-          0 3px 0 var(--core-teal-bevel),
-          inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      }
-
-      .btn-primary:active {
-        box-shadow: 0 1px 0 var(--core-teal-bevel);
-      }
-
-      .btn-secondary {
-        background: var(--surface-elevated);
-        color: var(--core-ivory);
-        box-shadow:
-          0 3px 0 var(--surface-bevel),
-          inset 0 1px 0 var(--border-highlight);
-      }
-
-      .btn-secondary:active {
-        box-shadow: 0 1px 0 var(--surface-bevel);
-      }
-
-      .section-title {
-        font-size: 0.82rem;
-        font-family: var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--text-muted);
-        margin: 28px 0 12px;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .card {
-        padding: 18px 20px;
-        background: var(--surface-card);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-        box-shadow:
-          0 3px 0 var(--surface-bevel),
-          inset 0 1px 0 var(--border-highlight);
-      }
-
-      .card-head {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-      }
-
-      .icon-chip {
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--surface-elevated);
-        border: 1px solid var(--border-subtle);
-        flex-shrink: 0;
-      }
-
-      .card h2 {
-        font-size: 1.04rem;
-        color: var(--core-ivory);
-      }
-
-      .card p {
-        font-size: 0.92rem;
-        color: var(--text-muted);
-      }
-
-      .specs-card {
-        margin-top: 14px;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .spec-item {
-        padding: 12px 14px;
-        background: var(--surface-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        box-shadow: inset 0 1px 0 var(--border-highlight);
-      }
-
-      .spec-label {
-        display: block;
-        font-size: 0.74rem;
-        font-family: var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
-        margin-bottom: 4px;
-      }
-
-      .spec-val {
-        font-family: var(--font-mono);
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: var(--core-ivory);
-        word-break: break-word;
-      }
-
-      .footer {
-        margin-top: 36px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border-subtle);
-        display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        font-size: 0.85rem;
-        color: var(--text-muted);
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .title-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .app-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        flex-shrink: 0;
+      }
+      h1 {
+        font-size: clamp(22px, 3.5vw, 30px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+        color: #ffffff;
+      }
+      .subtitle {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .title-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .status-tag {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: rgba(45, 212, 191, 0.1);
+        border: 1px solid rgba(45, 212, 191, 0.28);
+        color: #5eead4;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn-outline {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #e2e8f0;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn-outline:hover { background: rgba(255, 255, 255, 0.06); }
+
+      .gallery-section {
+        padding: 44px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .kicker {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 18px;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .shot {
+        margin: 0;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #0d1117;
+      }
+      .shot figcaption {
+        margin-top: 8px;
+        font-size: 12.5px;
+        color: #64748b;
       }
 
-      .footer-links {
+      .details-section {
+        padding: 44px 0 64px;
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 48px;
+      }
+      .about p {
+        color: #cbd5e1;
+        margin-bottom: 14px;
+      }
+      .about p:last-child { margin-bottom: 0; }
+
+      .specs {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .spec-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 11px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+      }
+      .spec-k { color: #64748b; }
+      .spec-v { color: #f1f5f9; font-weight: 500; text-align: right; }
+      .spec-v a { color: #5eead4; }
+      .spec-v a:hover { text-decoration: underline; }
+
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 28px 0 40px;
+        font-size: 13px;
+        color: #64748b;
+      }
+      .footer-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 16px;
+        justify-content: space-between;
+        gap: 12px;
       }
+      .footer-links { display: flex; gap: 20px; }
+      footer a { color: #94a3b8; }
+      footer a:hover { color: #f8fafc; text-decoration: underline; }
 
       @media (max-width: 720px) {
-        .hero {
-          grid-template-columns: 1fr;
-          text-align: center;
-          justify-items: center;
-          padding: 22px 18px;
-        }
-
-        .badge-row,
-        .cta-row {
-          justify-content: center;
-        }
-
-        .grid {
-          grid-template-columns: 1fr;
-        }
-
-        .specs-card {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .topbar {
-          flex-direction: column;
-          align-items: flex-start;
-        }
+        .shots { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+        .details-section { grid-template-columns: 1fr; gap: 32px; }
       }
     </style>
   </head>
   <body>
-    <div class="page-shell">
-      <header class="topbar">
-        <a class="brand" href="./index.html">
-          <img src="./icon-512.png" alt="NEON CORE icon" width="34" height="34" />
-          <span>
-            NEON CORE
-            <span class="brand-sub">Kada Studios</span>
-          </span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="../">Kada Studios</a>
-          <a class="active" href="./index.html">Overview</a>
-          <a href="./privacy.html">Privacy Policy</a>
-          <a href="../app-ads.txt">app-ads.txt</a>
+    <header>
+      <div class="wrap nav-bar">
+        <a class="wordmark" href="../">Kada Studios</a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="../">Games</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="mailto:kadastudios.support@gmail.com">Support</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <main>
-        <section class="hero">
-          <div class="hero-icon-wrap">
-            <img src="./icon-512.png" alt="NEON CORE: Idle Tower Defense app icon" width="120" height="120" />
-          </div>
-          <div>
-            <div class="badge-row">
-              <span class="badge badge-teal">TACTILE VECTOR TD</span>
-              <span class="badge badge-emerald">100% OFFLINE-FIRST</span>
-              <span class="badge badge-amber">EN · FR · DE · ES</span>
-            </div>
-            <h1>NEON CORE: Idle Tower Defense</h1>
-            <p class="hero-lead">
-              Command a precision defense turret at the heart of a dark vector arena. Hold the line against relentless geometric swarms and Apex Bosses, reinvest combat cash mid-run, and forge permanent Workshop power across escalating Tiers.
-            </p>
-            <div class="cta-row">
-              <a class="btn btn-primary" href="./privacy.html">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                Read Privacy Policy
-              </a>
-              <a class="btn btn-secondary" href="../app-ads.txt">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                </svg>
-                View app-ads.txt
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <h2 class="section-title">Core Pillars</h2>
-        <section class="grid" aria-label="Game Features">
-          <article class="card">
-            <div class="card-head">
-              <span class="icon-chip" style="color: var(--core-teal);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="3" />
-                  <line x1="12" y1="2" x2="12" y2="6" />
-                  <line x1="12" y1="18" x2="12" y2="22" />
-                </svg>
-              </span>
-              <h2>Tactical Wave Combat</h2>
-            </div>
-            <p>
-              Upgrade Attack, Fire Speed, Range, Crit Chance, Crit Multiplier, and Cash Bonus live during battle. Brace for Apex Boss waves every 10 waves with crisp recoil and hit feedback.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-head">
-              <span class="icon-chip" style="color: var(--amber);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-              </span>
-              <h2>Permanent Workshop &amp; Tiers</h2>
-            </div>
-            <p>
-              Spend Neon Coins earned from every run on 8 permanent Workshop systems—including Multi-Shot—unlock Tier 2 &amp; Tier 3 battlegrounds, and complete Daily Missions for 7-day streaks.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-head">
-              <span class="icon-chip" style="color: var(--cash);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-              </span>
-              <h2>100% Offline-First &amp; Local Saves</h2>
-            </div>
-            <p>
-              No account creation, no login walls, and no developer servers. Your progression lives safely on your device with built-in Base64 save export and import, plus Offline Harvest rewards.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="card-head">
-              <span class="icon-chip" style="color: var(--boss);">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-              </span>
-              <h2>4 Launch Languages &amp; Fair Ads</h2>
-            </div>
-            <p>
-              Fully localized in English, French, German, and Spanish. Powered on Android with optional rewarded ads and GDPR/UMP consent controls inside Settings.
-            </p>
-          </article>
-        </section>
-
-        <h2 class="section-title">Application Details</h2>
-        <section class="card" aria-label="Application Metadata">
-          <div class="specs-card">
-            <div class="spec-item">
-              <span class="spec-label">Developer</span>
-              <span class="spec-val">Kada Studios</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Package ID</span>
-              <span class="spec-val">com.kadastudios.neoncore</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Languages</span>
-              <span class="spec-val">EN / FR / DE / ES</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">Backend</span>
-              <span class="spec-val">None (Offline)</span>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <span>&copy; 2026 Kada Studios (Abdelhamid Kada). All rights reserved.</span>
-        <div class="footer-links">
-          <a href="./privacy.html">Privacy Policy</a>
-          <a href="../app-ads.txt">app-ads.txt</a>
+    <main class="wrap">
+      <section class="hero">
+        <div class="banner">
+          <img
+            src="./feature-graphic.png"
+            alt="NEON CORE: Idle Tower Defense banner"
+            width="1024"
+            height="500"
+          />
         </div>
-      </footer>
-    </div>
+        <div class="title-lockup">
+          <div class="title-left">
+            <img class="app-icon" src="./icon-512.png" alt="NEON CORE icon" width="72" height="72" />
+            <div>
+              <h1>NEON CORE: Idle Tower Defense</h1>
+              <div class="subtitle">Kada Studios &middot; Strategy / Arcade &middot; Free to Play</div>
+            </div>
+          </div>
+          <div class="title-actions">
+            <span class="status-tag">Coming Soon on Google Play</span>
+            <a class="btn-outline" href="./privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section">
+        <div class="kicker">Screenshots</div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="./screenshots/boss-combat.png" alt="Multi-shot laser combat against an Apex Boss" />
+            <figcaption>Multi-Shot lasers &amp; Apex Boss waves</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="./screenshots/workshop.png" alt="Permanent Workshop upgrades and 3 unlockable Sector Tiers" />
+            <figcaption>Permanent Workshop &amp; 3 Sector Tiers</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="./screenshots/offline.png" alt="Offline Harvest welcome back reward screen" />
+            <figcaption>Offline Harvest progression</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="details-section">
+        <div class="about">
+          <div class="kicker">About the Game</div>
+          <p>
+            <strong>NEON CORE</strong> blends hands-on arcade tower defense with deep incremental
+            progression. Drag anywhere in the arena to aim with a +15% manual precision bonus, unleash
+            timed <strong>Shockwave</strong> and <strong>Overdrive</strong> abilities against wave
+            swarms and every-10-wave Apex Bosses, or toggle <strong>Auto</strong> mode whenever you
+            want to farm hands-free.
+          </p>
+          <p>
+            Spend combat Cash on live upgrades during each run, keep permanent Gold Coins when your
+            Core falls, unlock Multi-Shot and Sector Tiers in the Workshop, and return anytime to
+            collect Offline Harvest rewards. No account required—everything runs smoothly offline with
+            optional Base64 save backup.
+          </p>
+        </div>
+
+        <div>
+          <div class="kicker">Details</div>
+          <div class="specs">
+            <div class="spec-row"><span class="spec-k">Developer</span><span class="spec-v">Kada Studios</span></div>
+            <div class="spec-row"><span class="spec-k">Platforms</span><span class="spec-v">Android, Web</span></div>
+            <div class="spec-row"><span class="spec-k">Languages</span><span class="spec-v">EN, FR, DE, ES</span></div>
+            <div class="spec-row"><span class="spec-k">Play Mode</span><span class="spec-v">100% Offline-First</span></div>
+            <div class="spec-row"><span class="spec-k">Package</span><span class="spec-v">com.kadastudios.neoncore</span></div>
+            <div class="spec-row">
+              <span class="spec-k">Support</span>
+              <span class="spec-v"><a href="mailto:kadastudios.support@gmail.com">kadastudios.support@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <span>&copy; 2026 Kada Studios</span>
+        <div class="footer-links">
+          <a href="../">All Games</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="mailto:kadastudios.support@gmail.com">Support</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
