@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D1117" />
+    <meta
+      name="description"
+      content="Privacy Policy for NEON CORE: Idle Tower Defense by Kada Studios (com.kadastudios.neoncore), including Google AdMob and Google UMP GDPR consent disclosures."
+    />
+    <link rel="icon" type="image/png" href="./icon-512.png" />
+    <link rel="apple-touch-icon" href="./icon-512.png" />
+    <title>Privacy Policy — NEON CORE: Idle Tower Defense | Kada Studios</title>
+    <style>
+      :root {
+        --bg-arena: #0d1117;
+        --surface-card: #151b26;
+        --surface-elevated: #1b2332;
+        --surface-bevel: #0a0e14;
+        --border-highlight: rgba(255, 255, 255, 0.08);
+        --border-subtle: rgba(255, 255, 255, 0.1);
+        --core-ivory: #f8fafc;
+        --core-teal: #2dd4bf;
+        --core-teal-dark: #0f2928;
+        --amber: #f59e0b;
+        --cash: #34d399;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        color-scheme: dark;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--bg-arena);
+        background-image:
+          radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.07) 0%, transparent 44%),
+          radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 24px 24px;
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--core-teal);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .page-shell {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 24px 18px 56px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 16px;
+        margin-bottom: 28px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 12px;
+        box-shadow:
+          0 3px 0 var(--surface-bevel),
+          inset 0 1px 0 var(--border-highlight);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--core-ivory);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .brand:hover {
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+      }
+
+      .brand-sub {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--core-ivory);
+        background: var(--surface-elevated);
+        text-decoration: none;
+      }
+
+      .doc-header {
+        padding: 24px;
+        margin-bottom: 18px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        box-shadow:
+          0 3px 0 var(--surface-bevel),
+          inset 0 1px 0 var(--border-highlight);
+      }
+
+      .doc-tag {
+        display: inline-block;
+        padding: 4px 10px;
+        margin-bottom: 10px;
+        border-radius: 999px;
+        background: var(--core-teal-dark);
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        color: var(--core-teal);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      h1 {
+        font-size: clamp(1.55rem, 3.4vw, 2.1rem);
+        line-height: 1.2;
+        color: var(--core-ivory);
+        margin-bottom: 8px;
+      }
+
+      .meta-line {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+      }
+
+      .summary-box {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: var(--surface-elevated);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        color: var(--core-ivory);
+        font-size: 0.94rem;
+      }
+
+      .summary-box strong {
+        color: var(--cash);
+      }
+
+      .policy-section {
+        padding: 22px 24px;
+        margin-bottom: 14px;
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        box-shadow:
+          0 3px 0 var(--surface-bevel),
+          inset 0 1px 0 var(--border-highlight);
+      }
+
+      .policy-section h2 {
+        font-size: 1.12rem;
+        color: var(--core-ivory);
+        margin-bottom: 10px;
+      }
+
+      .policy-section h3 {
+        font-size: 0.96rem;
+        color: var(--core-teal);
+        margin: 14px 0 6px;
+      }
+
+      .policy-section p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+
+      .policy-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .policy-section ul {
+        margin: 8px 0 10px 20px;
+        color: var(--text-muted);
+        font-size: 0.94rem;
+      }
+
+      .policy-section li {
+        margin-bottom: 6px;
+      }
+
+      .policy-section strong {
+        color: var(--core-ivory);
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: var(--surface-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--core-ivory);
+      }
+
+      .contact-highlight {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 7px;
+        background: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        color: var(--amber);
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      .footer {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      @media (max-width: 640px) {
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .doc-header,
+        .policy-section {
+          padding: 18px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html">
+          <img src="./icon-512.png" alt="NEON CORE icon" width="34" height="34" />
+          <span>
+            NEON CORE
+            <span class="brand-sub">Kada Studios</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Overview</a>
+          <a class="active" href="./privacy.html">Privacy Policy</a>
+          <a href="./app-ads.txt">app-ads.txt</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="doc-header">
+          <span class="doc-tag">GOOGLE PLAY · ADMOB · UMP GDPR</span>
+          <h1>Privacy Policy — NEON CORE: Idle Tower Defense</h1>
+          <p class="meta-line">
+            Developer: Kada Studios (Abdelhamid Kada) · Package: com.kadastudios.neoncore · Effective Date: 2026-12-07
+          </p>
+          <div class="summary-box">
+            <strong>At a Glance:</strong> NEON CORE is 100% offline-first. Kada Studios does <strong>not</strong> operate user accounts, analytics servers, or cloud databases, and collects <strong>zero personal data</strong> directly. Game progress stays locally on your device. On Android, third-party advertising is provided via <strong>Google AdMob</strong> and <strong>Google User Messaging Platform (UMP)</strong> for GDPR consent.
+          </div>
+        </section>
+
+        <section class="policy-section">
+          <h2>1. Who We Are</h2>
+          <p>
+            This Privacy Policy explains how <strong>Kada Studios</strong> (operated by <strong>Abdelhamid Kada</strong>, "we", "our", or "the developer") handles information in connection with the mobile and web game <strong>NEON CORE: Idle Tower Defense</strong> (Android package ID: <code>com.kadastudios.neoncore</code>).
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>2. Information We Do Not Collect</h2>
+          <p>
+            NEON CORE is designed as an <strong>offline-first game</strong> with no developer backend:
+          </p>
+          <ul>
+            <li>We do <strong>not</strong> collect, store, or transmit your name, email address, phone number, physical address, or account credentials.</li>
+            <li>We do <strong>not</strong> run first-party analytics, behavioral tracking servers, or cloud save servers.</li>
+            <li>We do <strong>not</strong> access your contacts, camera, microphone, photos, or precise GPS location.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2>3. Local On-Device Storage &amp; Save Backup</h2>
+          <p>
+            Your game progress—including waves reached, Workshop upgrades, Neon Coins, unlocked Tiers, Daily Missions, 7-day streaks, language selection, and audio/battery preferences—is stored strictly on your device using local application storage (<code>localStorage</code>).
+          </p>
+          <p>
+            You may optionally use the in-game <strong>Export / Import Save</strong> feature in Settings to generate or paste a Base64 text backup of your local save data. That backup is initiated manually by you and never sent to Kada Studios.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>4. Third-Party Advertising &amp; Consent (Google AdMob &amp; UMP)</h2>
+          <p>
+            The Android version of NEON CORE displays optional rewarded video ads (such as 2x Offline Harvest, 2x Speed boost, Revive, or Gem Drone rewards) and occasional interstitial ads using <strong>Google AdMob</strong>, alongside <strong>Google User Messaging Platform (UMP)</strong> for consent management.
+          </p>
+
+          <h3>Data Processed by Google AdMob</h3>
+          <p>
+            When ad services are initialized and used, Google and its advertising partners may automatically process limited technical and device signals over encrypted HTTPS connections in transit, including:
+          </p>
+          <ul>
+            <li><strong>Device &amp; Advertising Identifiers:</strong> Android Advertising ID (AAID) or app-set IDs (depending on consent and system settings).</li>
+            <li><strong>App Interaction &amp; Ad Events:</strong> Ad impressions, video completions, clicks, and frequency-capping signals.</li>
+            <li><strong>Diagnostics &amp; Approximate Location:</strong> IP-derived coarse region/country, device model, OS version, and crash/performance diagnostics used for ad delivery, fraud prevention, and security.</li>
+          </ul>
+          <p>
+            Depending on your region and consent choices, AdMob serves either <strong>personalized ads</strong> or <strong>non-personalized (contextual/limited) ads</strong>.
+          </p>
+
+          <h3>GDPR &amp; Regional Consent Controls (EEA / UK / Switzerland)</h3>
+          <p>
+            On startup in the European Economic Area (EEA), the United Kingdom, and Switzerland, Google UMP presents a consent dialog before ad requests are made so you can choose whether to consent to personalized ads or manage partner choices.
+          </p>
+          <p>
+            You can review, change, or withdraw your consent at any time directly inside the app by opening <strong>Settings &rarr; Privacy &amp; Consent &rarr; Manage Privacy Options</strong> (whenever regional consent options apply), or by resetting/disabling ad personalization in your Android device settings (<em>Settings &rarr; Google &rarr; Ads</em>).
+          </p>
+
+          <h3>Google Privacy &amp; Terms</h3>
+          <p>
+            For details on how Google processes data in AdMob and UMP, please review:
+          </p>
+          <ul>
+            <li>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy &amp; Terms</a>
+            </li>
+            <li>
+              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google Uses Information from Sites or Apps that Use Our Services (Advertising)</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2>5. Children's Privacy</h2>
+          <p>
+            NEON CORE: Idle Tower Defense is intended for a general audience and is <strong>not directed at children under the age of 13</strong> (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children. If you believe a child has provided personal data or if you have concerns regarding advertising compliance, please contact us so we can address the issue promptly.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>6. Data Retention &amp; Deletion</h2>
+          <p>
+            Because Kada Studios does not maintain user accounts or remote databases, there is no developer-hosted personal data to delete. You can delete all local game data immediately at any time via the in-game <strong>Reset Save</strong> option in Settings, by clearing app storage in Android Settings, or by uninstalling the app.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>7. Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will be posted on this page with an updated effective date.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>8. Contact Us</h2>
+          <p>
+            If you have any questions, privacy requests, or support inquiries regarding NEON CORE: Idle Tower Defense or this Privacy Policy, please contact Kada Studios (Abdelhamid Kada) at:
+          </p>
+          <p>
+            Email: <a class="contact-highlight" href="mailto:kadastudios.support@gmail.com">kadastudios.support@gmail.com</a>
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>&copy; 2026 Kada Studios (Abdelhamid Kada). All rights reserved.</span>
+        <div class="footer-links">
+          <a href="./index.html">Back to Overview</a>
+          <a href="./app-ads.txt">app-ads.txt</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
